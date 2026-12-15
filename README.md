@@ -22,6 +22,42 @@ Evaluar la eficiencia técnica relativa de los jugadores ofensivos de LaLiga EA 
 - Análisis descriptivo, correlaciones de Spearman, contrastes de Wilcoxon, Mann-Whitney y Kruskal-Wallis.
 - Comparación de especificaciones con y sin xG y xA, y análisis complementario del valor de mercado.
 
+
+## Visualización de resultados
+
+### Matriz de correlaciones de Spearman
+
+Análisis de la relación entre las variables utilizadas en los modelos DEA.
+
+![Matriz de correlaciones](figura_5_2_correlaciones.png)
+
+### Distribución de las puntuaciones de eficiencia
+
+Comparación de las distribuciones de eficiencia técnica obtenidas mediante los modelos CCR y BCC.
+
+![Distribución de eficiencias](figura_5_3_distribucion_eficiencias.png)
+
+### Comparación de los modelos CCR y BCC
+
+Evaluación de las diferencias entre los modelos de rendimientos constantes y variables a escala.
+
+![Comparación CCR y BCC](figura_5_4_ccr_bcc.png)
+
+### Ranking de jugadores por supereficiencia
+
+Aplicación del modelo de Andersen y Petersen para establecer una clasificación entre los jugadores eficientes.
+
+![Ranking de supereficiencia](figura_5_6_supereficiencia.png)
+
+### Eficiencia y valor de mercado
+
+Análisis de la relación entre la supereficiencia deportiva y el valor económico de los jugadores, con posibles aplicaciones en scouting y dirección deportiva.
+
+![Valor de mercado y supereficiencia](figura_5_10_valor_mercado.png)
+
+*Fuente de las visualizaciones: elaboración propia mediante R y RStudio, a partir de los datos utilizados en el Trabajo de Fin de Grado.*
+
+
 ## Resultados principales
 
 | Indicador | Resultado |
