@@ -15,6 +15,11 @@ Trabajo de Fin de Grado en Estadística Empresarial — Universidad Miguel Hern�
 **Autor:** Héctor Belda Muñoz  
 **Calificación:** 9/10 — Sobresaliente.
 
+
+[![Consultar memoria completa](https://img.shields.io/badge/Consultar%20TFG-PDF-red?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](TFG_Hector_Belda_Munoz.pdf)
+
+La memoria recoge el trabajo académico original. El código publicado en este repositorio incorpora correcciones posteriores y mejoras de reproducibilidad.
+
 ## Resumen del proyecto
 
 Proyecto de investigación centrado en la evaluación de la eficiencia técnica de los jugadores ofensivos de LaLiga EA Sports durante la temporada 2024/2025.
@@ -308,7 +313,10 @@ Durante la ejecución se generan advertencias relacionadas con valores cero en l
 
 **Calificación:** 9/10 — Sobresaliente.
 
-La memoria completa y el dataset original no se redistribuyen en esta versión hasta revisar sus condiciones de publicación.
+
+[Consultar memoria académica completa (PDF)](TFG_Hector_Belda_Munoz.pdf)
+
+El archivo Excel original no se distribuye por separado. Su disponibilidad está condicionada a los derechos de reutilización de los datos.
 
 ## Fuentes y referencias
 
