@@ -1,138 +1,276 @@
+
 # Eficiencia de jugadores ofensivos de LaLiga mediante DEA
 
 **Data Science · Investigación operativa · Modelización matemática · Sports Analytics**
 
-![R](https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white) ![deaR](https://img.shields.io/badge/deaR-34495E?style=flat-square) ![tidyverse](https://img.shields.io/badge/tidyverse-3776AB?style=flat-square) ![ggplot2](https://img.shields.io/badge/ggplot2-276DC3?style=flat-square)
+![R](https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white)
+![RStudio](https://img.shields.io/badge/RStudio-4584B6?style=flat-square)
+![deaR](https://img.shields.io/badge/deaR-34495E?style=flat-square)
+![tidyverse](https://img.shields.io/badge/tidyverse-3776AB?style=flat-square)
+![dplyr](https://img.shields.io/badge/dplyr-167B85?style=flat-square)
+![ggplot2](https://img.shields.io/badge/ggplot2-276DC3?style=flat-square)
 
 Trabajo de Fin de Grado en Estadística Empresarial — Universidad Miguel Hernández de Elche (2025/2026).
 
-**Autor:** Héctor Belda Muñoz · **Calificación:** 9/10 (Sobresaliente).
+**Autor:** Héctor Belda Muñoz  
+**Calificación:** 9/10 — Sobresaliente.
 
-## Objetivo
+## Resumen del proyecto
 
-Evaluar la eficiencia técnica relativa de los jugadores ofensivos de LaLiga EA Sports 2024/2025 mediante Análisis Envolvente de Datos (DEA), una metodología no paramétrica basada en programación lineal que permite comparar unidades con múltiples entradas y salidas.
+Proyecto de investigación centrado en la evaluación de la eficiencia técnica de los jugadores ofensivos de LaLiga EA Sports durante la temporada 2024/2025.
 
-## Datos y metodología
+Mediante la aplicación de modelos matemáticos de optimización, técnicas estadísticas no paramétricas y programación en R, se estudia el rendimiento relativo de los jugadores considerando simultáneamente múltiples variables deportivas.
 
-- Muestra final: 73 jugadores de 20 clubes, con al menos 900 minutos disputados.
-- Entradas: minutos, tiros y toques en el área.
-- Salidas: goles, xG, asistencias, xA, ocasiones, regates y duelos aéreos ganados.
-- Modelos CCR (rendimientos constantes) y BCC (rendimientos variables), ambos orientados a outputs.
-- Eficiencia de escala y supereficiencia de Andersen y Petersen.
-- Análisis descriptivo, correlaciones de Spearman, contrastes de Wilcoxon, Mann-Whitney y Kruskal-Wallis.
-- Comparación de especificaciones con y sin xG y xA, y análisis complementario del valor de mercado.
+El proyecto combina ciencia de datos, estadística aplicada, investigación operativa y análisis deportivo, con aplicaciones potenciales en scouting y dirección deportiva.
 
+## Objetivos
 
-## Visualización de resultados
+- Evaluar la eficiencia técnica relativa de los jugadores ofensivos.
+- Identificar las unidades situadas en la frontera de eficiencia.
+- Comparar diferentes modelos matemáticos de eficiencia.
+- Analizar las diferencias entre perfiles posicionales.
+- Evaluar el impacto de las métricas avanzadas xG y xA.
+- Estudiar la relación entre eficiencia deportiva y valor de mercado.
 
-### Matriz de correlaciones de Spearman
+## Dataset
 
-Análisis de la relación entre las variables utilizadas en los modelos DEA.
+| Característica | Descripción |
+|---|---|
+| Competición | LaLiga EA Sports |
+| Temporada | 2024/2025 |
+| Muestra final | 73 jugadores |
+| Clubes | 20 |
+| Criterio de inclusión | Mínimo de 900 minutos disputados |
+| Variables del modelo | 10 |
+| Fuente principal | FotMob |
 
-![Matriz de correlaciones](figura_5_2_correlaciones.png)
+### Variables de entrada (inputs)
 
-### Distribución de las puntuaciones de eficiencia
+- Minutos disputados.
+- Tiros.
+- Toques en el área.
 
-Comparación de las distribuciones de eficiencia técnica obtenidas mediante los modelos CCR y BCC.
+### Variables de salida (outputs)
 
-![Distribución de eficiencias](figura_5_3_distribucion_eficiencias.png)
+- Goles.
+- Goles esperados (xG).
+- Asistencias.
+- Asistencias esperadas (xA).
+- Ocasiones creadas.
+- Regates.
+- Duelos aéreos ganados.
 
-### Comparación de los modelos CCR y BCC
+## Metodología
 
-Evaluación de las diferencias entre los modelos de rendimientos constantes y variables a escala.
+### Preparación y análisis de datos
 
-![Comparación CCR y BCC](figura_5_4_ccr_bcc.png)
+- Importación, filtrado y transformación de datos.
+- Selección y justificación de variables.
+- Análisis exploratorio de datos (EDA).
+- Estadística descriptiva.
+- Matriz de correlaciones de Spearman.
 
-### Ranking de jugadores por supereficiencia
+### Modelización matemática y optimización
 
-Aplicación del modelo de Andersen y Petersen para establecer una clasificación entre los jugadores eficientes.
+Aplicación del Análisis Envolvente de Datos (Data Envelopment Analysis, DEA), metodología no paramétrica basada en programación lineal.
 
-![Ranking de supereficiencia](figura_5_6_supereficiencia.png)
+- Modelo CCR-Output: rendimientos constantes a escala (CRS).
+- Modelo BCC-Output: rendimientos variables a escala (VRS).
+- Cálculo de la eficiencia de escala.
+- Modelo de supereficiencia de Andersen y Petersen.
+- Comparación de fronteras de eficiencia.
 
-### Eficiencia y valor de mercado
+### Inferencia estadística
 
-Análisis de la relación entre la supereficiencia deportiva y el valor económico de los jugadores, con posibles aplicaciones en scouting y dirección deportiva.
+- Contraste de Wilcoxon para muestras emparejadas.
+- Contraste U de Mann-Whitney.
+- Contraste de Kruskal-Wallis.
+- Correlación de rangos de Spearman.
+- Formulación y contraste de hipótesis de investigación.
 
-![Valor de mercado y supereficiencia](figura_5_10_valor_mercado.png)
+### Análisis de sensibilidad
 
-*Fuente de las visualizaciones: elaboración propia mediante R y RStudio, a partir de los datos utilizados en el Trabajo de Fin de Grado.*
-
+Comparación de las puntuaciones obtenidas mediante modelos completos y restringidos, evaluando el impacto de la incorporación de métricas avanzadas como xG y xA.
 
 ## Resultados principales
 
 | Indicador | Resultado |
 |---|---:|
-| Eficiencia media CCR | 0,8855 |
-| Eficiencia media BCC | 0,9239 |
-| Eficiencia de escala media | 0,9571 |
+| Jugadores analizados | 73 |
+| Eficiencia técnica global media (CCR) | 88,55 % |
+| Eficiencia técnica pura media (BCC) | 92,39 % |
+| Eficiencia de escala media | 95,71 % |
 | Jugadores eficientes CCR | 31 de 73 |
 | Jugadores eficientes BCC | 40 de 73 |
 
-Los indicadores agregados anteriores coinciden con los resultados de una comprobación independiente de los modelos DEA mediante programación lineal.
+Los resultados corresponden a los valores reportados en la memoria del Trabajo de Fin de Grado.
 
-Los mediapuntas presentaron las mayores puntuaciones medias, aunque este grupo contiene solo seis jugadores. El TFG también encontró diferencias entre perfiles posicionales y cambios en las puntuaciones al incorporar xG y xA.
+El modelo BCC identifica un mayor número de jugadores eficientes al considerar rendimientos variables a escala.
 
+Los mediapuntas presentan las mayores puntuaciones medias, aunque este perfil constituye un grupo reducido dentro de la muestra.
+
+## Visualización de resultados
+
+### 1. Matriz de correlaciones de Spearman
+
+![Matriz de correlaciones](figura_5_2_correlaciones.png)
+
+Se observan correlaciones positivas elevadas entre determinadas variables ofensivas, especialmente entre goles y xG, y entre asistencias y xA.
+
+Este análisis permite estudiar las relaciones entre las variables y valorar su aportación al modelo de eficiencia.
+
+### 2. Distribución de las puntuaciones de eficiencia
+
+Los resultados recogidos en la memoria muestran una eficiencia media superior en el modelo BCC respecto al CCR, identificando 40 y 31 jugadores eficientes, respectivamente.
+
+*Visualización del histograma pendiente de verificación frente a los resultados originales.*
+
+<!--
+![Distribución de eficiencias](figura_5_3_distribucion_eficiencias.png)
+-->
+
+### 3. Comparación de los modelos CCR y BCC
+
+![Comparación CCR y BCC](figura_5_4_ccr_bcc.png)
+
+Las puntuaciones de eficiencia del modelo BCC son iguales o superiores a las obtenidas mediante el modelo CCR.
+
+El contraste de Wilcoxon reportado en el TFG confirma diferencias estadísticamente significativas entre ambos modelos (p < 0,001).
+
+### 4. Ranking de jugadores por supereficiencia
+
+![Ranking de supereficiencia](figura_5_6_supereficiencia.png)
+
+La metodología de Andersen y Petersen permite establecer una clasificación entre los jugadores situados en la frontera eficiente del modelo CCR.
+
+Álex Baena encabeza el ranking de supereficiencia con una puntuación de 1,852, seguido de Bertug Yildirim y Alexander Sørloth.
+
+### 5. Eficiencia y valor de mercado
+
+![Valor de mercado y supereficiencia](figura_5_10_valor_mercado.png)
+
+Entre los jugadores eficientes, la correlación de Spearman entre valor de mercado y supereficiencia es de -0,233, sin significación estadística (p = 0,208).
+
+El análisis permite explorar posibles oportunidades de scouting, aunque la eficiencia ofensiva no debe interpretarse como una estimación directa del valor económico de un jugador.
+
+*Visualizaciones procedentes del proyecto de investigación. Verificación completa de su reproducción mediante el script de R pendiente.*
 
 ## Conclusiones
 
-- El Análisis Envolvente de Datos (DEA) permite evaluar la eficiencia relativa de los jugadores considerando simultáneamente múltiples variables de rendimiento.
+- El Análisis Envolvente de Datos permite evaluar la eficiencia relativa considerando simultáneamente múltiples variables.
+- La elección del supuesto de rendimientos a escala influye en las puntuaciones de eficiencia.
+- Los perfiles posicionales presentan diferencias en su eficiencia ofensiva.
+- La incorporación de métricas avanzadas modifica significativamente las puntuaciones de eficiencia.
+- La eficiencia individual no se traduce necesariamente en un mayor rendimiento colectivo.
+- La supereficiencia permite diferenciar a los jugadores eficientes e identificar referencias de rendimiento.
+- Los modelos DEA pueden servir como herramienta de apoyo en la toma de decisiones deportivas.
 
-- El modelo BCC identifica a 40 jugadores eficientes, frente a los 31 obtenidos mediante el modelo CCR.
+## Competencias aplicadas
 
-- Las diferencias entre ambos modelos son estadísticamente significativas (p < 0,001).
+| Área | Técnicas y conocimientos |
+|---|---|
+| Data Science | Preparación, exploración e interpretación de datos |
+| Modelización matemática | Modelos DEA, CCR y BCC |
+| Investigación operativa | Programación lineal y optimización |
+| Estadística aplicada | Estadística descriptiva e inferencial |
+| Análisis multivariante | Correlaciones y evaluación conjunta de variables |
+| Validación y sensibilidad | Comparación de especificaciones y contrastes estadísticos |
+| Programación | R y RStudio |
+| Visualización | ggplot2 y corrplot |
+| Sports Analytics | Evaluación del rendimiento deportivo |
+| Análisis económico | Relación entre eficiencia y valor de mercado |
 
-- Los mediapuntas presentan las mayores puntuaciones medias de eficiencia, aunque constituyen el grupo menos numeroso de la muestra.
+## Tecnologías y librerías
 
-- La incorporación de métricas avanzadas como xG y xA modifica significativamente las puntuaciones de eficiencia.
-
-- No se encuentra una relación estadísticamente significativa entre la eficiencia media de los jugadores ofensivos y la clasificación final de sus clubes.
-
-- El análisis de supereficiencia permite diferenciar a los jugadores eficientes e identificar posibles oportunidades de scouting.
+- **R y RStudio:** entorno de programación estadística.
+- **deaR:** modelización y análisis de eficiencia.
+- **tidyverse y dplyr:** manipulación y transformación de datos.
+- **readxl:** importación de datos desde Excel.
+- **ggplot2:** visualización estadística.
+- **corrplot:** matrices de correlación.
+- **ggpubr:** herramientas de visualización.
+- **ggrepel:** etiquetado de gráficos.
+- **patchwork:** composición de visualizaciones.
+- **scales:** personalización de escalas gráficas.
 
 ## Limitaciones del estudio
 
 - Análisis limitado a una única temporada deportiva.
-- Evaluación centrada en el rendimiento ofensivo.
-- Sensibilidad del modelo DEA a la selección de variables.
+- Evaluación centrada exclusivamente en el rendimiento ofensivo.
+- Sensibilidad del DEA a la selección de variables.
 - Diferente tamaño muestral entre perfiles posicionales.
-- La eficiencia relativa no implica necesariamente un mayor rendimiento futuro.
+- Ausencia de tratamiento explícito del error aleatorio en los modelos DEA básicos.
+- La eficiencia obtenida es relativa a la muestra analizada.
+- Los resultados no constituyen una predicción del rendimiento futuro.
 
 ## Líneas futuras de investigación
 
 - Ampliación del estudio a diferentes temporadas y competiciones.
 - Incorporación de variables defensivas y contextuales.
-- Aplicación de técnicas de bootstrap para el análisis de eficiencia.
+- Aplicación de técnicas de bootstrap.
 - Desarrollo de modelos predictivos del rendimiento deportivo.
 - Comparación con otras metodologías estadísticas y de Machine Learning.
+- Análisis longitudinal de la evolución de la eficiencia.
 
+## Estructura del repositorio
 
-## Aplicación y limitaciones
-
-El modelo permite identificar referencias de eficiencia ofensiva y apoyar el scouting y la toma de decisiones deportivas. Las puntuaciones son relativas a la muestra y a las variables seleccionadas: no constituyen una predicción de rendimiento futuro. El estudio se limita a una temporada y no contempla toda la contribución defensiva de los jugadores.
+| Archivo o carpeta | Contenido |
+|---|---|
+| `README.md` | Documentación del proyecto |
+| `src/analisis_dea.R` | Código fuente en R |
+| `data/` | Documentación del dataset |
+| `results/` | Directorio de resultados |
+| Archivos `.png` | Visualizaciones del proyecto |
+| `.gitignore` | Configuración de archivos excluidos |
 
 ## Reproducibilidad
 
-El código está escrito en R. Requiere los paquetes `deaR`, `readxl`, `tidyverse`, `corrplot`, `ggpubr`, `ggrepel`, `patchwork` y `scales`. El script instala los paquetes que falten.
+Para ejecutar el análisis es necesario disponer de R y de una copia autorizada del conjunto de datos original.
 
 1. Clonar o descargar el repositorio.
-2. Colocar una copia autorizada de `Plantilla_TFG_Hector.xlsx` en `data/` (véase [documentación de datos](data/README.md)).
-3. Abrir una terminal en la raíz del repositorio y ejecutar:
+2. Colocar el archivo `Plantilla_TFG_Hector.xlsx` en la carpeta `data/`.
+3. Abrir una terminal en la raíz del repositorio.
+4. Ejecutar el siguiente comando:
 
 ```bash
 Rscript src/analisis_dea.R
 ```
 
-Las figuras y el CSV se guardan en `results/`. El script conserva la metodología original, con rutas adaptadas al repositorio. La ejecución completa en R no se ha verificado tras esta adaptación; la clasificación y los puntos de los clubes incluidos manualmente en el bloque H3 requieren contraste con la fuente oficial antes de interpretar ese bloque.
+El script instala las dependencias necesarias y guarda las figuras y los resultados en la carpeta `results/`.
+
+El código conserva la metodología original del TFG, con rutas adaptadas para facilitar su utilización en otros equipos.
+
+**Estado de verificación:** la ejecución completa del script adaptado en R está pendiente. Los datos de clasificación y puntuación de los clubes incluidos manualmente en el bloque H3 requieren contraste con la fuente oficial.
+
+## Memoria académica
+
+**Título original:** Análisis del rendimiento de los jugadores ofensivos de LaLiga EA Sports 2024/2025 mediante el Análisis Envolvente de Datos.
+
+**Universidad:** Universidad Miguel Hernández de Elche.
+
+**Titulación:** Grado en Estadística Empresarial.
+
+**Fecha:** Junio de 2026.
+
+**Calificación:** 9/10 — Sobresaliente.
+
+La memoria completa y el dataset original no se redistribuyen en esta versión hasta revisar sus condiciones de publicación.
 
 ## Fuentes y referencias
 
-- [FotMob](https://www.fotmob.com/) — estadísticas de jugadores.
-- Charnes, Cooper y Rhodes (1978) — modelo CCR.
-- Banker, Charnes y Cooper (1984) — modelo BCC.
-- Andersen y Petersen (1993) — supereficiencia.
+- [FotMob](https://www.fotmob.com/) — Estadísticas de jugadores.
+- Charnes, Cooper y Rhodes (1978) — Modelo CCR.
+- Banker, Charnes y Cooper (1984) — Modelo BCC.
+- Andersen y Petersen (1993) — Modelo de supereficiencia.
 
-La memoria y los datos originales no se redistribuyen en esta versión hasta revisar sus condiciones de publicación.
+## Autor y contacto
 
-## Contacto
+**Héctor Belda Muñoz**
 
-[LinkedIn — Héctor Belda Muñoz](https://www.linkedin.com/in/hector-belda-mu%C3%B1oz-84308930a)
+Graduado en Estadística Empresarial por la Universidad Miguel Hernández y estudiante del Máster Universitario en Big Data y Ciencia de Datos en la Universidad Internacional de Valencia.
+
+Áreas de interés: Data Science, estadística aplicada, modelización matemática, análisis predictivo e investigación operativa.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hector-belda-mu%C3%B1oz-84308930a)
+
+[GitHub Portfolio](https://github.com/HectorBeldaMunoz)
