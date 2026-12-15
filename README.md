@@ -72,6 +72,40 @@ Los indicadores agregados anteriores coinciden con los resultados de una comprob
 
 Los mediapuntas presentaron las mayores puntuaciones medias, aunque este grupo contiene solo seis jugadores. El TFG también encontró diferencias entre perfiles posicionales y cambios en las puntuaciones al incorporar xG y xA.
 
+
+## Conclusiones
+
+- El Análisis Envolvente de Datos (DEA) permite evaluar la eficiencia relativa de los jugadores considerando simultáneamente múltiples variables de rendimiento.
+
+- El modelo BCC identifica a 40 jugadores eficientes, frente a los 31 obtenidos mediante el modelo CCR.
+
+- Las diferencias entre ambos modelos son estadísticamente significativas (p < 0,001).
+
+- Los mediapuntas presentan las mayores puntuaciones medias de eficiencia, aunque constituyen el grupo menos numeroso de la muestra.
+
+- La incorporación de métricas avanzadas como xG y xA modifica significativamente las puntuaciones de eficiencia.
+
+- No se encuentra una relación estadísticamente significativa entre la eficiencia media de los jugadores ofensivos y la clasificación final de sus clubes.
+
+- El análisis de supereficiencia permite diferenciar a los jugadores eficientes e identificar posibles oportunidades de scouting.
+
+## Limitaciones del estudio
+
+- Análisis limitado a una única temporada deportiva.
+- Evaluación centrada en el rendimiento ofensivo.
+- Sensibilidad del modelo DEA a la selección de variables.
+- Diferente tamaño muestral entre perfiles posicionales.
+- La eficiencia relativa no implica necesariamente un mayor rendimiento futuro.
+
+## Líneas futuras de investigación
+
+- Ampliación del estudio a diferentes temporadas y competiciones.
+- Incorporación de variables defensivas y contextuales.
+- Aplicación de técnicas de bootstrap para el análisis de eficiencia.
+- Desarrollo de modelos predictivos del rendimiento deportivo.
+- Comparación con otras metodologías estadísticas y de Machine Learning.
+
+
 ## Aplicación y limitaciones
 
 El modelo permite identificar referencias de eficiencia ofensiva y apoyar el scouting y la toma de decisiones deportivas. Las puntuaciones son relativas a la muestra y a las variables seleccionadas: no constituyen una predicción de rendimiento futuro. El estudio se limita a una temporada y no contempla toda la contribución defensiva de los jugadores.
