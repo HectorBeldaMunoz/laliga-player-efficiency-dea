@@ -109,51 +109,77 @@ El modelo BCC identifica un mayor número de jugadores eficientes al considerar 
 
 Los mediapuntas presentan las mayores puntuaciones medias, aunque este perfil constituye un grupo reducido dentro de la muestra.
 
+
 ## Visualización de resultados
 
 ### 1. Matriz de correlaciones de Spearman
 
 ![Matriz de correlaciones](figura_5_2_correlaciones.png)
 
-Se observan correlaciones positivas elevadas entre determinadas variables ofensivas, especialmente entre goles y xG, y entre asistencias y xA.
+Se observan correlaciones positivas elevadas entre determinadas variables ofensivas:
+
+- Goles y xG: 0,84.
+- Asistencias y xA: 0,76.
+- xA y ocasiones creadas: 0,92.
 
 Este análisis permite estudiar las relaciones entre las variables y valorar su aportación al modelo de eficiencia.
 
 ### 2. Distribución de las puntuaciones de eficiencia
 
-Los resultados recogidos en la memoria muestran una eficiencia media superior en el modelo BCC respecto al CCR, identificando 40 y 31 jugadores eficientes, respectivamente.
-
-*Visualización del histograma pendiente de verificación frente a los resultados originales.*
-
-<!--
 ![Distribución de eficiencias](figura_5_3_distribucion_eficiencias.png)
--->
+
+El modelo CCR presenta una eficiencia media del 88,55 %, mientras que el modelo BCC alcanza el 92,39 %.
+
+Se identifican 31 jugadores eficientes mediante CCR y 40 mediante BCC.
 
 ### 3. Comparación de los modelos CCR y BCC
 
 ![Comparación CCR y BCC](figura_5_4_ccr_bcc.png)
 
-Las puntuaciones de eficiencia del modelo BCC son iguales o superiores a las obtenidas mediante el modelo CCR.
+Las puntuaciones de eficiencia del modelo BCC son iguales o superiores a las obtenidas mediante CCR.
 
-El contraste de Wilcoxon reportado en el TFG confirma diferencias estadísticamente significativas entre ambos modelos (p < 0,001).
+El contraste de Wilcoxon reportado en el TFG muestra diferencias estadísticamente significativas entre ambos modelos (p < 0,001).
 
-### 4. Ranking de jugadores por supereficiencia
+### 4. Eficiencia por perfil posicional
+
+![Eficiencia por posición](figura_5_7_boxplots_por_posicion.png)
+
+Los mediapuntas presentan las mayores puntuaciones de eficiencia, aunque debe considerarse el reducido tamaño muestral de este grupo (6 jugadores).
+
+### 5. Ranking de jugadores por supereficiencia
 
 ![Ranking de supereficiencia](figura_5_6_supereficiencia.png)
 
 La metodología de Andersen y Petersen permite establecer una clasificación entre los jugadores situados en la frontera eficiente del modelo CCR.
 
-Álex Baena encabeza el ranking de supereficiencia con una puntuación de 1,852, seguido de Bertug Yildirim y Alexander Sørloth.
+Los tres jugadores con mayores puntuaciones son:
 
-### 5. Eficiencia y valor de mercado
+| Jugador | Supereficiencia |
+|---|---:|
+| Álex Baena | 1,852 |
+| Bertug Yildirim | 1,599 |
+| Alexander Sørloth | 1,588 |
+
+### 6. Análisis de sensibilidad del modelo
+
+![Análisis de sensibilidad](figura_5_9_modelo_completo_vs_restringido.png)
+
+La comparación entre el modelo completo y el modelo restringido sin xG y xA presenta una correlación de Spearman de 0,855 (p < 0,001).
+
+Este resultado refleja una elevada concordancia entre las puntuaciones de ambos modelos, aunque la selección de variables influye en la evaluación de la eficiencia.
+
+### 7. Eficiencia y valor de mercado
 
 ![Valor de mercado y supereficiencia](figura_5_10_valor_mercado.png)
 
-Entre los jugadores eficientes, la correlación de Spearman entre valor de mercado y supereficiencia es de -0,233, sin significación estadística (p = 0,208).
+Entre los jugadores eficientes, la correlación de Spearman entre valor de mercado y supereficiencia es de -0,233 (p = 0,208).
 
-El análisis permite explorar posibles oportunidades de scouting, aunque la eficiencia ofensiva no debe interpretarse como una estimación directa del valor económico de un jugador.
+No se encuentra una relación estadísticamente significativa entre ambas variables.
 
-*Visualizaciones procedentes del proyecto de investigación. Verificación completa de su reproducción mediante el script de R pendiente.*
+Este análisis permite explorar posibles oportunidades de scouting, sin interpretar la eficiencia ofensiva como una estimación directa del valor económico de un jugador.
+
+*Fuente: elaboración propia. Visualizaciones generadas mediante R y RStudio. Los cinco indicadores principales de eficiencia han sido reproducidos y comprobados mediante la ejecución del código local.*
+
 
 ## Conclusiones
 
