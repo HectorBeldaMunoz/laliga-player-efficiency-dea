@@ -8,9 +8,9 @@
 # Grado en Estadística Empresarial
 # Curso 2025/2026
 #
-# Este script reproduce TODOS los cálculos y TODAS las figuras
-# que aparecen en el cuerpo del trabajo (apartado 5), en el mismo
-# orden en que se presentan en el documento.
+# Adaptación para el portfolio de GitHub del script original del TFG.
+# Conserva los modelos y contrastes originales. Se corrige la tabla de
+# puntos de los clubes (H3) y se usan rutas portables.
 # ============================================================
 
 # ---- 0. ENTORNO LIMPIO ----
@@ -24,17 +24,16 @@ rm(list = ls())
 # disponibles, para que el script funcione "de fábrica" en cualquier
 # equipo sin pasos manuales previos.
 paquetes_necesarios <- c("deaR", "readxl", "tidyverse", "corrplot",
-                          "ggpubr", "ggrepel", "patchwork", "scales")
+                         "ggrepel", "patchwork", "scales")
 paquetes_faltantes <- paquetes_necesarios[!paquetes_necesarios %in% installed.packages()[, "Package"]]
 if (length(paquetes_faltantes) > 0) {
-  install.packages(paquetes_faltantes)
+  install.packages(paquetes_faltantes, repos = "https://cloud.r-project.org")
 }
 
 library(deaR)
 library(readxl)
 library(tidyverse)
 library(corrplot)
-library(ggpubr)
 library(ggrepel)
 library(patchwork)
 library(scales)
@@ -43,14 +42,42 @@ library(scales)
 # Nota: la primera fila del Excel es la categoría (IDENTIFICACIÓN, INPUT, etc.),
 # la segunda fila es la cabecera con nombres de columna.
 #
-# Ejecutar desde la raíz del repositorio con Rscript src/analisis_dea.R.
-# Los datos originales se proporcionan localmente, no se distribuyen aquí.
+# Ejecutar desde la raíz del repositorio:
+# Rscript src/analisis_dea.R
+# También se admite una ruta al Excel como primer argumento.
+# En RStudio, si no se encuentra el Excel, se puede seleccionar manualmente.
+archivo_excel <- "Plantilla_TFG_Hector.xlsx"
+raiz_trabajo <- getwd()
 args <- commandArgs(trailingOnly = TRUE)
-ruta_datos <- if (length(args) >= 1) args[1] else file.path("data", "Plantilla_TFG_Hector.xlsx")
-if (!file.exists(ruta_datos)) stop("No se encuentra el Excel. Consulta data/README.md.")
-dir.create("results", showWarnings = FALSE, recursive = TRUE)
+
+if (!interactive() && length(args) > 0) {
+  ruta_datos <- args[1]
+} else if (file.exists(file.path("data", archivo_excel))) {
+  ruta_datos <- file.path("data", archivo_excel)
+} else if (file.exists(archivo_excel)) {
+  ruta_datos <- archivo_excel
+} else if (interactive()) {
+  ruta_datos <- file.choose()
+} else {
+  stop("No se encuentra el Excel. Colócalo en data/ o indica su ruta como argumento.")
+}
+if (!file.exists(ruta_datos)) stop("No existe el archivo: ", ruta_datos)
+ruta_datos <- normalizePath(ruta_datos, winslash = "/", mustWork = TRUE)
+
+# En el repositorio, los resultados se guardan en results/.
+# En una ejecución local fuera del repositorio, junto al Excel, en results/.
+if (file.exists(file.path(raiz_trabajo, "src", "analisis_dea.R"))) {
+  raiz_resultados <- raiz_trabajo
+} else if (basename(dirname(ruta_datos)) == "data") {
+  raiz_resultados <- dirname(dirname(ruta_datos))
+} else {
+  raiz_resultados <- dirname(ruta_datos)
+}
+dir_resultados <- file.path(raiz_resultados, "results")
+dir.create(dir_resultados, recursive = TRUE, showWarnings = FALSE)
+if (!dir.exists(dir_resultados)) stop("No se pudo crear results/.")
+
 datos <- read_excel(ruta_datos, sheet = "Datos", skip = 1)
-datos
 
 # Filtro >= 900 minutos jugados
 datos <- datos %>% filter(Minutos >= 900)
@@ -118,13 +145,13 @@ fig_5_1 <- ggplot(datos_long, aes(x = Posicion, y = Valor_var, fill = Posicion))
   theme_minimal() +
   theme(legend.position = "none")
 print(fig_5_1)
-ggsave("results/Figura_5_1_distribucion_inputs_outputs.png", fig_5_1, width = 12, height = 6, dpi = 300)
+ggsave(file.path(dir_resultados, "Figura_5_1_distribucion_inputs_outputs.png"), fig_5_1, width = 12, height = 6, dpi = 300)
 
 # ---- FIGURA 5.2. Matriz de correlaciones de Spearman ----
 cor_matrix <- cor(datos[, DEA_VARS], method = "spearman")
 print(round(cor_matrix, 3))
 
-png("results/Figura_5_2_matriz_correlaciones.png", width = 2400, height = 2000, res = 300)
+png(file.path(dir_resultados, "Figura_5_2_matriz_correlaciones.png"), width = 2400, height = 2000, res = 300)
 corrplot(cor_matrix, method = "color", type = "upper",
          addCoef.col = "black", tl.col = "black",
          number.cex = 0.7)
@@ -186,7 +213,7 @@ fig_5_3 <- ggplot(dist_eff, aes(x = Eficiencia)) +
        x = "Puntuación de eficiencia", y = "Frecuencia") +
   theme_minimal()
 print(fig_5_3)
-ggsave("results/Figura_5_3_distribucion_eficiencias.png", fig_5_3, width = 10, height = 5, dpi = 300)
+ggsave(file.path(dir_resultados, "Figura_5_3_distribucion_eficiencias.png"), fig_5_3, width = 10, height = 5, dpi = 300)
 
 # ---- FIGURA 5.4. Comparación CCR-Output vs BCC-Output por perfil posicional ----
 fig_5_4 <- ggplot(datos, aes(x = Eff_CCR, y = Eff_BCC, color = Posicion)) +
@@ -198,7 +225,7 @@ fig_5_4 <- ggplot(datos, aes(x = Eff_CCR, y = Eff_BCC, color = Posicion)) +
        color = "Perfil") +
   theme_minimal()
 print(fig_5_4)
-ggsave("results/Figura_5_4_CCR_vs_BCC.png", fig_5_4, width = 8, height = 6, dpi = 300)
+ggsave(file.path(dir_resultados, "Figura_5_4_CCR_vs_BCC.png"), fig_5_4, width = 8, height = 6, dpi = 300)
 
 # ---- 7. EFICIENCIA DE ESCALA ----
 eff_escala <- eff_ccr_normalizada / eff_bcc_normalizada
@@ -220,7 +247,7 @@ fig_5_5 <- ggplot(datos, aes(x = Minutos, y = Eff_BCC, color = Posicion)) +
        x = "Minutos jugados", y = "Eficiencia BCC-Output", color = "Perfil") +
   theme_minimal()
 print(fig_5_5)
-ggsave("results/Figura_5_5_eficiencia_vs_minutos.png", fig_5_5, width = 8, height = 6, dpi = 300)
+ggsave(file.path(dir_resultados, "Figura_5_5_eficiencia_vs_minutos.png"), fig_5_5, width = 8, height = 6, dpi = 300)
 
 # ---- 8. SUPEREFICIENCIA CCR-OUTPUT (Andersen y Petersen, 1993) ----
 modelo_super <- model_supereff(datos_dea, orientation = "oo", rts = "crs")
@@ -253,7 +280,7 @@ fig_5_6 <- ggplot(top15_super, aes(x = Etiqueta, y = SuperEff, fill = Posicion))
   theme_minimal() +
   theme(plot.margin = margin(5, 30, 5, 5))
 print(fig_5_6)
-ggsave("results/Figura_5_6_top15_supereficiencia.png", fig_5_6, width = 9, height = 7, dpi = 300)
+ggsave(file.path(dir_resultados, "Figura_5_6_top15_supereficiencia.png"), fig_5_6, width = 9, height = 7, dpi = 300)
 
 # ---- 9. CONTRASTE H1: BCC >= CCR ----
 h1_test <- wilcox.test(eff_bcc_normalizada, eff_ccr_normalizada,
@@ -294,18 +321,19 @@ fig_5_7b <- ggplot(datos, aes(x = Posicion, y = Eff_BCC, fill = Posicion)) +
 
 fig_5_7 <- fig_5_7a + fig_5_7b
 print(fig_5_7)
-ggsave("results/Figura_5_7_boxplots_por_posicion.png", fig_5_7, width = 10, height = 5, dpi = 300)
+ggsave(file.path(dir_resultados, "Figura_5_7_boxplots_por_posicion.png"), fig_5_7, width = 10, height = 5, dpi = 300)
 
 # ---- 11. CONTRASTE H3: RELACIÓN CON EL CLUB ----
-# NOTA DE REVISIÓN: la clasificación y los puntos se conservan del script original.
-# Verificar contra la clasificación oficial antes de interpretar/publicar H3.
+# Corrección para el portfolio: clasificación final y puntos tras 38 jornadas.
+# Fuente: https://en.as.com/resultados/futbol/primera/2024_2025/clasificacion/
+# Los resultados de H3 pueden diferir de los reportados en la memoria original.
 clasif_liga <- data.frame(
   Club = c("Barcelona","Real Madrid","Atlético Madrid","Athletic Club","Villarreal",
            "Real Betis","Celta Vigo","Rayo Vallecano","Osasuna","Mallorca",
            "Real Sociedad","Valencia","Getafe","Espanyol","Alavés",
            "Girona","Sevilla","Leganes","Las Palmas","Valladolid"),
   Posicion_Liga = 1:20,
-  Puntos_Liga = c(88,84,76,70,63,60,55,53,52,51,42,41,41,41,39,39,41,40,32,16)
+  Puntos_Liga = c(88,84,76,70,70,60,55,52,52,48,46,46,42,42,42,41,41,40,32,16)
 )
 
 por_club <- datos %>%
@@ -314,6 +342,11 @@ por_club <- datos %>%
             Media_CCR = mean(Eff_CCR),
             Media_BCC = mean(Eff_BCC)) %>%
   left_join(clasif_liga, by = "Club")
+
+if (anyNA(por_club$Posicion_Liga) || anyNA(por_club$Puntos_Liga)) {
+  stop("Hay clubes sin correspondencia en la clasificación: ",
+       paste(por_club$Club[is.na(por_club$Puntos_Liga)], collapse = ", "))
+}
 
 # Correlación de Spearman - eficiencia CCR
 cor_pos <- cor.test(por_club$Media_CCR, por_club$Posicion_Liga, method = "spearman")
@@ -354,7 +387,7 @@ fig_5_8 <- ggplot(por_club, aes(x = Puntos_Liga, y = Media_BCC)) +
        x = "Puntos en LaLiga 2024/2025", y = "Eficiencia BCC media del club") +
   theme_minimal()
 print(fig_5_8)
-ggsave("results/Figura_5_8_eficiencia_club_vs_puntos.png", fig_5_8, width = 9, height = 6, dpi = 300)
+ggsave(file.path(dir_resultados, "Figura_5_8_eficiencia_club_vs_puntos.png"), fig_5_8, width = 9, height = 6, dpi = 300)
 
 # ---- 12. CONTRASTE H5: MODELO RESTRINGIDO SIN xG Y sin xA ----
 dea_datos_restr <- datos %>%
@@ -403,7 +436,7 @@ fig_5_9 <- ggplot(comparacion_h5, aes(x = CCR_restringido, y = CCR_completo)) +
        y = "Eficiencia CCR con modelo completo (con xG y xA)") +
   theme_minimal()
 print(fig_5_9)
-ggsave("results/Figura_5_9_modelo_completo_vs_restringido.png", fig_5_9, width = 8, height = 6, dpi = 300)
+ggsave(file.path(dir_resultados, "Figura_5_9_modelo_completo_vs_restringido.png"), fig_5_9, width = 8, height = 6, dpi = 300)
 
 # ---- 13. ANÁLISIS COMPLEMENTARIO: EFICIENCIA Y VALOR DE MERCADO ----
 # La columna de valor de mercado (en M€) en el Excel se llama "Valor_Mercado".
@@ -436,7 +469,7 @@ fig_5_10 <- ggplot(datos_efic, aes(x = Valor_Mercado, y = SuperEff, color = Posi
        y = "Supereficiencia CCR-Output", color = "Perfil") +
   theme_minimal()
 print(fig_5_10)
-ggsave("results/Figura_5_10_valor_mercado_vs_supereficiencia.png", fig_5_10, width = 9, height = 7, dpi = 300)
+ggsave(file.path(dir_resultados, "Figura_5_10_valor_mercado_vs_supereficiencia.png"), fig_5_10, width = 9, height = 7, dpi = 300)
 
 # ---- 14. EXPORTACIÓN DE RESULTADOS ----
 resultados <- data.frame(
@@ -450,10 +483,18 @@ resultados <- data.frame(
   SuperEff_CCR = round(super_eff_normalizada, 4)
 ) %>% arrange(desc(Eff_CCR))
 
-write.csv(resultados, "results/resultados_dea.csv", row.names = FALSE)
+write.csv(resultados, file.path(dir_resultados, "resultados_dea.csv"), row.names = FALSE)
 cat("\nResultados exportados a resultados_dea.csv\n")
-cat("Todas las figuras (5.1 a 5.10) se han guardado como archivos .png",
-    "en el directorio results/.\n")
+cat("Todas las figuras (5.1 a 5.10) se han guardado en:\n", dir_resultados, "\n")
+cat("CCR mínimo:", min(eff_ccr_normalizada), "\n")
+cat("BCC mínimo:", min(eff_bcc_normalizada), "\n")
+cat("CCR media:", mean(eff_ccr_normalizada), "\n")
+cat("BCC media:", mean(eff_bcc_normalizada), "\n")
+cat("Eficiencia de escala:", mean(eff_escala), "\n")
+cat("Eficientes CCR:", sum(eff_ccr_normalizada >= 0.9999), "\n")
+cat("Eficientes BCC:", sum(eff_bcc_normalizada >= 0.9999), "\n")
+cat("H3 - Spearman BCC y puntos:", unname(cor_pts_bcc$estimate),
+    "p =", cor_pts_bcc$p.value, "\n")
 
 # ============================================================
 # FIN DEL SCRIPT
