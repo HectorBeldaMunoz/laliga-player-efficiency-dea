@@ -249,24 +249,52 @@ Este análisis permite explorar posibles oportunidades de scouting, sin interpre
 | Archivos `.png` | Visualizaciones del proyecto |
 | `.gitignore` | Configuración de archivos excluidos |
 
+
 ## Reproducibilidad
 
-Para ejecutar el análisis es necesario disponer de R y de una copia autorizada del conjunto de datos original.
+El código ha sido desarrollado y ejecutado correctamente en R 4.3.2 mediante RStudio.
+
+### Instrucciones de ejecución
 
 1. Clonar o descargar el repositorio.
-2. Colocar el archivo `Plantilla_TFG_Hector.xlsx` en la carpeta `data/`.
+2. Colocar una copia autorizada del archivo `Plantilla_TFG_Hector.xlsx` en la carpeta `data/`.
 3. Abrir una terminal en la raíz del repositorio.
-4. Ejecutar el siguiente comando:
+4. Ejecutar:
 
 ```bash
 Rscript src/analisis_dea.R
 ```
 
-El script instala las dependencias necesarias y guarda las figuras y los resultados en la carpeta `results/`.
+El script instala las dependencias necesarias y genera automáticamente los diez gráficos y el archivo CSV de resultados en la carpeta `results/`.
 
-El código conserva la metodología original del TFG, con rutas adaptadas para facilitar su utilización en otros equipos.
+### Validación de resultados
 
-**Estado de verificación:** la ejecución completa del script adaptado en R está pendiente. Los datos de clasificación y puntuación de los clubes incluidos manualmente en el bloque H3 requieren contraste con la fuente oficial.
+| Indicador | TFG original | Resultado reproducido |
+|---|---:|---:|
+| Eficiencia media CCR | 0,8855 | 0,8855490 |
+| Eficiencia media BCC | 0,9239 | 0,9238938 |
+| Eficiencia de escala | 0,9571 | 0,9571325 |
+| Jugadores eficientes CCR | 31 | 31 |
+| Jugadores eficientes BCC | 40 | 40 |
+
+Los cinco indicadores principales coinciden con los resultados originales al aplicar el mismo redondeo.
+
+### Actualizaciones respecto al trabajo original
+
+- Adaptación de las rutas para facilitar la ejecución en otros equipos.
+- Eliminación de dependencias innecesarias.
+- Generación automática de archivos de resultados.
+- Corrección de los datos de clasificación de los clubes.
+- Verificación de los resultados principales.
+
+Tras actualizar los puntos de los clubes, la correlación de Spearman entre eficiencia BCC media y puntos obtenidos es de 0,2886 (p = 0,2172), manteniéndose la ausencia de significación estadística.
+
+Se ha identificado una discrepancia entre el mínimo CCR indicado en la memoria original y el resultado reproducido (0,5779). Los resultados publicados utilizan el cálculo reproducido.
+
+### Consideraciones estadísticas
+
+Durante la ejecución se generan advertencias relacionadas con valores cero en las variables DEA y empates en los contrastes no paramétricos. Estas advertencias no impiden completar el análisis, pero deben considerarse en la interpretación de los resultados.
+
 
 ## Memoria académica
 
